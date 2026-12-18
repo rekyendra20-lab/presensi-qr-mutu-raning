@@ -11,103 +11,38 @@
     }
   </script>
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f3f6fb;
-      margin: 0;
-      padding: 16px;
-      color: #1f2937;
+    body { font-family: Arial, sans-serif; background: #f3f6fb; margin: 0; padding: 14px; color: #1f2937; }
+    .box { max-width: 480px; margin: 0 auto; background: #fff; border-radius: 12px; padding: 16px; box-shadow: 0 4px 14px rgba(0,0,0,0.08); }
+    h2 { margin: 0 0 4px; font-size: 18px; text-align: center; }
+    .sub { text-align: center; font-size: 13px; color: #6b7280; margin-bottom: 12px; }
+    .video-wrap { position: relative; width: 100%; background: #0f172a; border-radius: 8px; overflow: hidden; margin-bottom: 10px; min-height: 240px; }
+    video { width: 100%; max-height: 340px; object-fit: cover; display: block; }
+    .reticle {
+      position: absolute; left: 50%; top: 50%; width: 68%; aspect-ratio: 1 / 1;
+      transform: translate(-50%, -50%); border: 3px solid #22c55e; border-radius: 12px;
+      box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.35); pointer-events: none;
     }
-    .box {
-      max-width: 480px;
-      margin: 0 auto;
-      background: #ffffff;
-      border-radius: 12px;
-      padding: 18px;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
-    }
-    h2 {
-      margin: 0 0 6px;
-      font-size: 18px;
-      text-align: center;
-    }
-    .sub {
-      text-align: center;
-      font-size: 13px;
-      color: #6b7280;
-      margin-bottom: 14px;
-    }
-    #reader {
-      width: 100%;
-      min-height: 220px;
-      background: #0f172a;
-      border-radius: 8px;
-      overflow: hidden;
-      margin-bottom: 10px;
-    }
-    .cam-actions {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-    }
-    .cam-actions button {
-      flex: 1;
-      font-size: 13px;
-      padding: 8px 10px;
-    }
-    button.secondary {
-      background: #475569;
-    }
-    .status-box {
-      padding: 12px;
-      border-radius: 8px;
-      font-size: 14px;
-      margin-bottom: 12px;
-      background: #eef2ff;
-      border-left: 4px solid #3b82f6;
-      word-break: break-word;
-    }
-    .ok {
-      background: #ecfdf5;
-      border-left-color: #10b981;
-    }
-    .err {
-      background: #fef2f2;
-      border-left-color: #ef4444;
-    }
-    .manual {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    input {
-      flex: 1;
-      padding: 10px;
-      border: 1px solid #d1d5db;
-      border-radius: 8px;
-      font-size: 14px;
-    }
-    button {
-      padding: 10px 14px;
-      border: none;
-      border-radius: 8px;
-      background: #2563eb;
-      color: #fff;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    .wa-btn {
-      display: inline-block;
-      margin-top: 8px;
-      padding: 8px 12px;
-      background: #16a34a;
-      color: #fff;
-      text-decoration: none;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: bold;
-    }
+    #reader { width: 100%; border-radius: 8px; overflow: hidden; display: none; }
+    .cam-actions { display: flex; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+    .cam-actions button { flex: 1; font-size: 13px; padding: 9px 10px; }
+    .zoom-row { display: flex; align-items: center; gap: 8px; font-size: 12.5px; margin-bottom: 10px; color: #334155; }
+    .zoom-row input { flex: 1; }
+    button.secondary { background: #475569; }
+    button.resume { background: #0d9488; }
+    .opts { display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; color: #374151; background: #f8fafc; padding: 8px 10px; border-radius: 8px; margin-bottom: 10px; }
+    .opts label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+    .status-box { padding: 12px; border-radius: 8px; font-size: 14px; margin-bottom: 10px; background: #eef2ff; border-left: 4px solid #3b82f6; word-break: break-word; }
+    .ok { background: #ecfdf5; border-left-color: #10b981; }
+    .err { background: #fef2f2; border-left-color: #ef4444; }
+    .manual { display: flex; gap: 8px; margin-bottom: 14px; }
+    input[type="text"] { flex: 1; padding: 10px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px; }
+    button { padding: 10px 14px; border: none; border-radius: 8px; background: #2563eb; color: #fff; font-weight: bold; cursor: pointer; }
+    .wa-btn { display: inline-block; margin-top: 6px; padding: 7px 11px; background: #16a34a; color: #fff; text-decoration: none; border-radius: 7px; font-size: 12.5px; font-weight: bold; }
+    .wa-queue-title { font-size: 13px; font-weight: bold; margin: 8px 0 6px; color: #0f172a; display: flex; justify-content: space-between; align-items: center; }
+    .wa-item { border: 1px solid #e2e8f0; background: #f8fafc; border-radius: 8px; padding: 9px 11px; margin-bottom: 8px; font-size: 13px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .wa-item.sent { opacity: 0.65; background: #f1f5f9; }
+    .wa-item a { white-space: nowrap; margin-top: 0; }
+    .small-btn { background: #64748b; font-size: 11px; padding: 4px 8px; border-radius: 6px; }
   </style>
 </head>
 <body>
@@ -115,31 +50,48 @@
     <h2>Presensi QR Siswa</h2>
     <div class="sub">SMP Muhammadiyah 1 Rawabening</div>
 
+    <div id="nativeWrap" class="video-wrap">
+      <video id="camVideo" playsinline autoplay muted></video>
+      <div class="reticle"></div>
+    </div>
     <div id="reader"></div>
 
     <div class="cam-actions">
-      <button type="button" onclick="startCamera()">Nyalakan Kamera</button>
+      <button type="button" class="resume" onclick="startCamera()">Scan Lagi / Nyalakan</button>
       <button type="button" class="secondary" onclick="switchCamera()">Ganti Kamera</button>
     </div>
 
-    <div id="statusBox" class="status-box">
-      Menyiapkan kamera... atau ketik NIS manual di bawah.
+    <div class="zoom-row">
+      <span>Zoom:</span>
+      <input type="range" id="zoomSlider" min="1" max="3" step="0.1" value="1" oninput="applyZoom(this.value)" />
+      <span id="zoomVal">1.0x</span>
     </div>
+
+    <div class="opts">
+      <label><input type="checkbox" id="autoPause" checked /> Jeda otomatis setelah scan</label>
+      <label><input type="checkbox" id="autoOpenWa" /> Buka WA otomatis</label>
+    </div>
+
+    <div id="statusBox" class="status-box">Menyiapkan kamera... atau ketik NIS manual di bawah.</div>
 
     <div class="manual">
       <input type="text" id="nisInput" placeholder="Ketik NIS / ID siswa..." />
       <button type="button" onclick="submitNis(document.getElementById('nisInput').value)">Kirim</button>
     </div>
+
+    <div class="wa-queue-title">
+      <span>Antrean Notif WA Ortu (Tidak Hilang)</span>
+      <button type="button" class="small-btn" onclick="clearQueue()">Bersihkan</button>
+    </div>
+    <div id="waQueue"></div>
   </div>
 
   <script>
     const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbx_mm_qcOoHvZBXvnknY3JQQ-dij-hLQ4De0y8CHoCaFt2PxNqdBnkoPw-Du9ShLLef/exec';
-    let lastCode = '';
-    let lastScanTime = 0;
-    let isSending = false;
-    let html5QrCode = null;
+    let lastCode = '', lastScanTime = 0, isSending = false;
     let currentFacingMode = 'environment';
-    let isCameraRunning = false;
+    let activeStream = null, nativeRafId = null, useFallback = false;
+    let html5QrCode = null, isFallbackRunning = false;
 
     function setStatus(htmlText, typeClass) {
       const el = document.getElementById('statusBox');
@@ -151,97 +103,147 @@
       if (!data || !data.noWa) return '';
       let num = String(data.noWa).replace(/\D/g, '');
       if (num.startsWith('0')) num = '62' + num.slice(1);
-      const pesan =
-        `Assalamu'alaikum Wr. Wb.\n` +
-        `Informasi Presensi Siswa - SMP Muhammadiyah 1 Rawabening\n` +
-        `Nama: ${data.nama}\n` +
-        `Kelas: ${data.kelas}\n` +
-        `Tanggal: ${data.tanggal}\n` +
-        `Jam Masuk: ${data.jam}\n` +
-        `Status: ${data.status}`;
+      const pesan = `Assalamu'alaikum Wr. Wb.\nInformasi Presensi Siswa - SMP Muhammadiyah 1 Rawabening\nNama: ${data.nama}\nKelas: ${data.kelas}\nTanggal: ${data.tanggal}\nJam Masuk: ${data.jam}\nStatus: ${data.status}`;
       return `https://wa.me/${num}?text=${encodeURIComponent(pesan)}`;
+    }
+
+    function addWaQueueItem(data, waUrl) {
+      const queueEl = document.getElementById('waQueue');
+      const row = document.createElement('div');
+      row.className = 'wa-item';
+      row.innerHTML = `<div><b>${data.nama}</b> (${data.kelas})<br><span style="color:#475569;font-size:12px;">NIS ${data.nis || ''} • ${data.jam} • ${data.status}</span></div><a class="wa-btn" href="${waUrl}" target="_blank" rel="noopener" onclick="this.parentElement.classList.add('sent')">Kirim WA</a>`;
+      queueEl.prepend(row);
+    }
+
+    function clearQueue() { document.getElementById('waQueue').innerHTML = ''; }
+
+    async function stopAllCameras() {
+      if (nativeRafId) { cancelAnimationFrame(nativeRafId); nativeRafId = null; }
+      if (activeStream) { activeStream.getTracks().forEach(t => t.stop()); activeStream = null; }
+      if (html5QrCode && isFallbackRunning) {
+        try { await html5QrCode.stop(); } catch (_) {}
+        isFallbackRunning = false;
+      }
+    }
+
+    async function applyZoom(val) {
+      const num = parseFloat(val) || 1;
+      document.getElementById('zoomVal').textContent = num.toFixed(1) + 'x';
+      if (!activeStream) return;
+      const track = activeStream.getVideoTracks()[0];
+      const caps = track.getCapabilities ? track.getCapabilities() : {};
+      if (caps.zoom) {
+        const clamped = Math.min(caps.max, Math.max(caps.min, num));
+        try { await track.applyConstraints({ advanced: [{ zoom: clamped }] }); } catch (_) {}
+      }
     }
 
     async function submitNis(rawCode) {
       const nis = String(rawCode || '').trim();
       if (!nis) return;
-
       const now = Date.now();
-      if (nis === lastCode && now - lastScanTime < 4000) return;
+      if (nis === lastCode && now - lastScanTime < 3500) return;
       if (isSending) return;
+      lastCode = nis; lastScanTime = now; isSending = true;
 
-      lastCode = nis;
-      lastScanTime = now;
-      isSending = true;
-
+      if (document.getElementById('autoPause').checked) await stopAllCameras();
       setStatus(`Mengirim presensi untuk NIS <b>${nis}</b>...`, '');
 
       try {
-        const url = `${WEB_APP_URL}?action=scan&nis=${encodeURIComponent(nis)}`;
-        const res = await fetch(url);
+        const res = await fetch(`${WEB_APP_URL}?action=scan&nis=${encodeURIComponent(nis)}`);
         const result = await res.json();
-
         if (result.ok && result.data) {
           const d = result.data;
           const waUrl = buildWaLink(d);
-          const waHtml = waUrl
-            ? `<br><a class="wa-btn" href="${waUrl}" target="_blank" rel="noopener">Kirim Notif WA Ortu</a>`
-            : '';
-          setStatus(
-            `<b>Tercatat (${d.status})</b><br>` +
-            `Nama: ${d.nama} (${d.kelas})<br>` +
-            `Jam: ${d.jam} | Tanggal: ${d.tanggal}` +
-            waHtml,
-            'ok'
-          );
+          const waHtml = waUrl ? `<br><a class="wa-btn" href="${waUrl}" target="_blank" rel="noopener">Kirim Notif WA Ortu</a>` : '';
+          setStatus(`<b>Tercatat (${d.status})</b><br>Nama: ${d.nama} (${d.kelas})<br>Jam: ${d.jam} | Tanggal: ${d.tanggal}${waHtml}`, 'ok');
+          if (waUrl) {
+            addWaQueueItem({ ...d, nis }, waUrl);
+            if (document.getElementById('autoOpenWa').checked) window.open(waUrl, '_blank', 'noopener');
+          }
           document.getElementById('nisInput').value = '';
         } else {
           setStatus(`<b>Perhatian:</b> ${result.message || 'Gagal mencatat presensi.'}`, 'err');
         }
-      } catch (err) {
+      } catch (_) {
         setStatus(`<b>Gagal terhubung ke server:</b> Periksa koneksi internet atau URL Web App.`, 'err');
       } finally {
         isSending = false;
       }
     }
 
-    async function startCamera() {
+    async function startNativeDetector() {
+      const detector = new BarcodeDetector({ formats: ['qr_code'] });
+      const video = document.getElementById('camVideo');
+      document.getElementById('nativeWrap').style.display = 'block';
+      document.getElementById('reader').style.display = 'none';
+
+      activeStream = await navigator.mediaDevices.getUserMedia({
+        audio: false,
+        video: {
+          facingMode: { ideal: currentFacingMode },
+          width: { ideal: 1280 },
+          height: { ideal: 720 },
+          focusMode: 'continuous'
+        }
+      });
+      video.srcObject = activeStream;
+      await video.play();
+      setStatus('Mode cepat aktif. Arahkan 1 QR ke kotak hijau.', '');
+
+      let busy = false;
+      const tick = async () => {
+        if (!activeStream) return;
+        if (!busy && video.readyState >= 2) {
+          busy = true;
+          try {
+            const codes = await detector.detect(video);
+            if (codes && codes.length > 0 && codes[0].rawValue) {
+              await submitNis(codes[0].rawValue);
+              return;
+            }
+          } catch (_) {}
+          busy = false;
+        }
+        nativeRafId = requestAnimationFrame(tick);
+      };
+      nativeRafId = requestAnimationFrame(tick);
+    }
+
+    async function startFallbackScanner() {
+      document.getElementById('nativeWrap').style.display = 'none';
+      document.getElementById('reader').style.display = 'block';
       if (typeof Html5Qrcode === 'undefined') {
-        setStatus(
-          `<b>Pustaka scanner gagal dimuat:</b> Periksa koneksi internet/jaringan lalu refresh halaman. Sementara bisa pakai input NIS manual.`,
-          'err'
-        );
+        setStatus('<b>Pustaka scanner gagal dimuat:</b> Gunakan input NIS manual.', 'err');
         return;
       }
+      if (!html5QrCode) html5QrCode = new Html5Qrcode('reader');
+      await html5QrCode.start(
+        { facingMode: currentFacingMode },
+        { fps: 20, qrbox: { width: 240, height: 240 }, disableFlip: true },
+        (decodedText) => submitNis(decodedText),
+        () => {}
+      );
+      isFallbackRunning = true;
+      setStatus('Kamera aktif. Arahkan 1 QR ke kotak scan.', '');
+    }
 
+    async function startCamera() {
+      await stopAllCameras();
+      setStatus('Membuka kamera...', '');
       try {
-        if (!html5QrCode) {
-          html5QrCode = new Html5Qrcode('reader');
+        if (!useFallback && 'BarcodeDetector' in window) {
+          await startNativeDetector();
+        } else {
+          await startFallbackScanner();
         }
-        if (isCameraRunning) {
-          await html5QrCode.stop();
-          isCameraRunning = false;
-        }
-
-        setStatus('Membuka kamera...', '');
-        await html5QrCode.start(
-          { facingMode: currentFacingMode },
-          { fps: 10, qrbox: { width: 220, height: 220 } },
-          (decodedText) => {
-            submitNis(decodedText);
-          },
-          () => {}
-        );
-        isCameraRunning = true;
-        setStatus('Kamera aktif. Arahkan ke QR Code siswa.', '');
       } catch (err) {
-        isCameraRunning = false;
+        if (!useFallback) {
+          useFallback = true;
+          try { await startFallbackScanner(); return; } catch (_) {}
+        }
         const msg = err && err.message ? err.message : String(err);
-        setStatus(
-          `<b>Kamera belum bisa dibuka:</b> ${msg}<br>` +
-          `Pastikan dibuka di <b>Chrome</b> (HTTPS), izin kamera diizinkan, dan kamera tidak sedang dipakai aplikasi lain.`,
-          'err'
-        );
+        setStatus(`<b>Kamera belum bisa dibuka:</b> ${msg}<br>Pastikan dibuka di <b>Chrome</b> (HTTPS) & izin kamera aktif.`, 'err');
       }
     }
 
@@ -250,9 +252,7 @@
       await startCamera();
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
-      startCamera();
-    });
+    window.addEventListener('DOMContentLoaded', () => startCamera());
   </script>
 </body>
 </html>
